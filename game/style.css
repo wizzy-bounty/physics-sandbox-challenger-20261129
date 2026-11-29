@@ -1,0 +1,44 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #05070f;
+  color: #cfe3ff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+#stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 96vw);
+  height: auto;
+  border: 2px solid #27406e;
+  border-radius: 10px;
+  background: #070b1c;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+}
+#hint {
+  margin: 0;
+  font-size: 13px;
+  color: #8fb0e8;
+  text-align: center;
+}
+body.shot #stage {
+  padding: 0;
+  gap: 0;
+}
+body.shot #game {
+  width: 1280px;
+  height: 720px;
+  flex: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.shot #hint {
+  display: none;
+}
