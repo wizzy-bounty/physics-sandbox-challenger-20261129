@@ -5,17 +5,20 @@ import { makePart, partRadius } from './bodies.js';
 export function partsUsed(state) {
   return state.parts.length;
 }
+function tooClose(x, y, point, clearance) {
+  return Math.hypot(x - point.x, y - point.y) < clearance;
+}
 export function canPlace(state, x, y) {
   if (y < PLAY_TOP + 14 || y > TOOLBAR_Y - 14 || x < 16 || x > VIEW_W - 16) return false;
   if (partsUsed(state) >= state.mission.budget) return false;
   for (const planet of state.mission.planets) {
-    if (Math.hypot(x - planet.x, y - planet.y) < planet.r + 26) return false;
+    if (tooClose(x, y, planet, planet.r + 26)) return false;
   }
   for (const rock of state.mission.asteroids) {
-    if (Math.hypot(x - rock.x, y - rock.y) < rock.r + 22) return false;
+    if (tooClose(x, y, rock, rock.r + 22)) return false;
   }
-  if (Math.hypot(x - state.mission.home.x, y - state.mission.home.y) < 52) return false;
-  if (Math.hypot(x - state.mission.target.x, y - state.mission.target.y) < 52) return false;
+  if (tooClose(x, y, state.mission.home, 52)) return false;
+  if (tooClose(x, y, state.mission.target, 52)) return false;
   return true;
 }
 export function placeSelectedTool(state, x, y) {
